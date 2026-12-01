@@ -5,11 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rio Una | Monitoramento</title>
 <style>
-:root{--bg:#071724;--panel:#102638;--panel2:#17374c;--green:#20d4a5;--yellow:#f5b942;--orange:#f07835;--red:#ed5151;--text:#f2f7fa;--muted:#9bb0be;--border:#29495c}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}header{height:74px;background:#0c2030;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,5%)}.logo{font-size:22px;font-weight:800;color:var(--green);letter-spacing:1px}.logo span{color:#fff}.header-right{color:var(--muted);font-size:13px}.container{max-width:1250px;margin:auto;padding:30px 20px}.intro{margin-bottom:24px}.intro h1{font-size:27px;margin-bottom:8px}.intro p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px}.card{padding:20px}.card-label{color:var(--muted);font-size:13px;margin-bottom:14px}.card-value{font-size:30px;font-weight:bold}.card-description{color:var(--muted);font-size:12px;margin-top:10px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px}.status{display:inline-block;padding:8px 13px;border-radius:6px;font-weight:bold;font-size:12px;background:#075d49;color:#8dffdc}.status.atencao{background:#695018;color:#ffe09a}.status.alerta{background:#713b20;color:#ffc39b}.status.emergencia{background:#702c32;color:#ffb0b0}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}.panel{padding:22px;margin-bottom:18px}.panel h2{font-size:17px;margin-bottom:20px}.level-number{font-size:48px;font-weight:bold;margin:15px 0}.progress{height:15px;background:#263d4e;border-radius:20px;overflow:hidden;margin:15px 0 10px}.progress-fill{height:100%;width:24%;background:var(--green);transition:.4s}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.thresholds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.threshold{padding:12px;background:var(--panel2);border-radius:8px;font-size:12px}.threshold strong{display:block;margin-bottom:6px}.yellow{color:var(--yellow)}.orange{color:var(--orange)}.red{color:var(--red)}button{border:0;border-radius:7px;padding:11px 15px;cursor:pointer;font-weight:bold;background:var(--green);color:#06251e;transition:.2s}button:hover{filter:brightness(1.12)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button.secondary{background:#244357;color:#fff}button.danger{background:#8b343b;color:#fff}.controls{display:flex;flex-wrap:wrap;gap:9px}.sensor-box{background:var(--panel2);border-radius:9px;padding:15px;margin-bottom:15px}.sensor-box p{color:var(--muted);font-size:13px;margin:6px 0}.sensor-box strong{color:var(--green)}canvas{width:100%;height:230px;display:block}.chart-legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:10px}.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--border)}th{color:var(--muted)}.table-wrap{overflow-x:auto}.alert-item{border-left:3px solid var(--yellow);padding:12px;background:var(--panel2);border-radius:5px;margin-bottom:10px;font-size:13px}.alert-item.alerta{border-color:var(--orange)}.alert-item.emergencia{border-color:var(--red)}.alert-item small{display:block;color:var(--muted);margin-top:6px}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}.notice{padding:18px;background:#3e3218;border:1px solid #80652c;border-radius:10px;color:#ffe2a0;line-height:1.6;font-size:13px;margin-top:20px}footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border);font-size:12px}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:500px){header{padding:0 15px}.header-right{display:none}.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.card-value{font-size:24px}.container{padding:20px 12px}.thresholds{grid-template-columns:1fr}button{flex:1}.level-number{font-size:40px}}
-</style>
-<style>
 :root {
-  --ease-out: cubic-bezier(.2,.75,.25,1);
+  --bg: #071724;
+  --panel: #102638;
+  --panel2: #17374c;
+  --green: #20d4a5;
+  --yellow: #f5b942;
+  --orange: #f07835;
+  --red: #ed5151;
+  --text: #f2f7fa;
+  --muted: #9bb0be;
+  --border: #29495c;
+  --ease-out: cubic-bezier(.2, .75, .25, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
@@ -19,9 +32,11 @@ html {
 
 body {
   min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
   background:
-    radial-gradient(circle at 85% 8%, rgba(32,212,165,.08), transparent 24rem),
-    radial-gradient(circle at 10% 40%, rgba(50,124,158,.08), transparent 28rem),
+    radial-gradient(circle at 85% 8%, rgba(32, 212, 165, .08), transparent 24rem),
+    radial-gradient(circle at 10% 40%, rgba(50, 124, 158, .08), transparent 28rem),
     var(--bg);
   overflow-x: hidden;
 }
@@ -33,8 +48,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
@@ -43,15 +58,32 @@ header {
   position: sticky;
   top: 0;
   z-index: 20;
+  height: 74px;
+  padding: 0 max(24px, 5%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(14px);
-  background: rgba(12,32,48,.88);
-  box-shadow: 0 10px 30px rgba(0,0,0,.08);
-  transition: box-shadow .25s ease, background .25s ease;
+  background: rgba(12, 32, 48, .88);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  transition: box-shadow .25s ease;
+}
+
+header.scrolled {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .24);
 }
 
 .logo {
-  position: relative;
-  text-shadow: 0 0 24px rgba(32,212,165,.22);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--green);
+  letter-spacing: 1px;
+  text-shadow: 0 0 24px rgba(32, 212, 165, .22);
+}
+
+.logo span {
+  color: #fff;
 }
 
 .logo::before {
@@ -62,16 +94,29 @@ header {
   margin-right: 9px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 5px rgba(32,212,165,.08), 0 0 18px var(--green);
+  box-shadow: 0 0 0 5px rgba(32, 212, 165, .08), 0 0 18px var(--green);
   vertical-align: 2px;
   animation: logoPulse 2.4s ease-in-out infinite;
 }
 
+.header-right {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .container {
-  position: relative;
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.intro {
+  margin-bottom: 24px;
 }
 
 .intro h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
   letter-spacing: -.02em;
   background: linear-gradient(90deg, #fff 30%, #b9d0dc);
   -webkit-background-clip: text;
@@ -79,7 +124,15 @@ header {
   color: transparent;
 }
 
+.intro p {
+  color: var(--muted);
+}
+
 .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
   perspective: 800px;
 }
 
@@ -87,13 +140,14 @@ header {
 .panel {
   position: relative;
   overflow: hidden;
-  border-color: rgba(91,137,159,.38);
-  box-shadow: 0 12px 32px rgba(0,0,0,.08);
+  background: var(--panel);
+  border: 1px solid rgba(91, 137, 159, .38);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
   transition:
     transform .35s var(--ease-out),
     border-color .35s ease,
-    box-shadow .35s ease,
-    background .35s ease;
+    box-shadow .35s ease;
 }
 
 .card::after,
@@ -105,7 +159,7 @@ header {
   width: 36%;
   height: 100%;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.035), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .035), transparent);
   transform: skewX(-18deg);
   transition: left .75s var(--ease-out);
 }
@@ -113,8 +167,8 @@ header {
 .card:hover,
 .panel:hover {
   transform: translateY(-3px);
-  border-color: rgba(103,173,190,.48);
-  box-shadow: 0 18px 38px rgba(0,0,0,.16);
+  border-color: rgba(103, 173, 190, .48);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .16);
 }
 
 .card:hover::after,
@@ -123,41 +177,158 @@ header {
 }
 
 .card {
+  padding: 20px;
   transform-style: preserve-3d;
 }
 
-.card-value,
-.level-number,
-.status,
-.dot,
-.progress-fill {
-  transition: all .45s var(--ease-out);
+.card-label {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.card-value {
+  font-size: 30px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-value.compact {
+  font-size: 22px;
+}
+
+.card-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
 }
 
 .dot {
-  box-shadow: 0 0 0 0 rgba(32,212,165,.55);
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow);
+  margin-right: 7px;
+  vertical-align: 1px;
+  transition: background .3s ease;
+}
+
+.dot.auto {
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(32, 212, 165, .55);
   animation: sensorPulse 2s ease-out infinite;
 }
 
 .status {
-  position: relative;
-  box-shadow: inset 0 1px rgba(255,255,255,.08);
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 12px;
+  background: #075d49;
+  color: #8dffdc;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+  transition: all .45s var(--ease-out);
+}
+
+.status.atencao {
+  background: #695018;
+  color: #ffe09a;
+}
+
+.status.alerta {
+  background: #713b20;
+  color: #ffc39b;
+}
+
+.status.emergencia {
+  background: #702c32;
+  color: #ffb0b0;
+  animation: emergencyPulse 1.35s ease-in-out infinite;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: bold;
+  background: rgba(32, 212, 165, .14);
+  color: #8dffdc;
+}
+
+.status-pill.atencao {
+  background: rgba(245, 185, 66, .16);
+  color: #ffe09a;
+}
+
+.status-pill.alerta {
+  background: rgba(240, 120, 53, .18);
+  color: #ffc39b;
+}
+
+.status-pill.emergencia {
+  background: rgba(237, 81, 81, .2);
+  color: #ffb0b0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.panel h2 {
+  font-size: 17px;
+  margin-bottom: 20px;
+}
+
+.panel-header h2 {
+  margin-bottom: 0;
+}
+
+.level-number {
+  font-size: 48px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  margin: 15px 0;
+  transition: color .45s var(--ease-out);
 }
 
 .progress {
   position: relative;
+  height: 15px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 10px;
   background:
-    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .02) 1px, transparent 1px),
     #263d4e;
   background-size: 20% 100%;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,.18);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .18);
 }
 
 .progress-fill {
   position: relative;
-  min-width: 0;
+  height: 100%;
+  width: 24%;
   border-radius: inherit;
-  box-shadow: 0 0 18px rgba(32,212,165,.25);
+  background: var(--green);
+  box-shadow: 0 0 18px rgba(32, 212, 165, .25);
   transition: width .75s var(--ease-out), background .45s ease;
 }
 
@@ -165,12 +336,30 @@ header {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .32), transparent);
   transform: translateX(-100%);
   animation: progressShine 3.2s ease-in-out infinite;
 }
 
+.scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.thresholds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+
 .threshold {
+  padding: 12px;
+  background: var(--panel2);
+  border-radius: 8px;
+  font-size: 12px;
   transition: transform .25s var(--ease-out), background .25s ease;
 }
 
@@ -179,20 +368,64 @@ header {
   background: #1d4055;
 }
 
+.threshold strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.yellow { color: var(--yellow); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+
 button {
   position: relative;
   overflow: hidden;
-  box-shadow: 0 7px 16px rgba(0,0,0,.12);
-  transition: transform .22s var(--ease-out), filter .22s ease, box-shadow .22s ease;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+  background: var(--green);
+  color: #06251e;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .12);
+  transition: transform .22s var(--ease-out), filter .22s ease, box-shadow .22s ease, background .22s ease;
 }
 
 button:hover {
+  filter: brightness(1.1);
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0,0,0,.18);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .18);
 }
 
 button:active {
   transform: translateY(0) scale(.97);
+}
+
+button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+button.secondary {
+  background: #244357;
+  color: #fff;
+}
+
+button.secondary.active {
+  background: #1a5c53;
+  color: #8dffdc;
+  box-shadow: inset 0 0 0 1px rgba(32, 212, 165, .45);
+}
+
+button.danger {
+  background: #8b343b;
+  color: #fff;
+}
+
+button.small {
+  padding: 7px 12px;
+  font-size: 12px;
 }
 
 button::after {
@@ -201,63 +434,191 @@ button::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255,255,255,.45);
+  background: rgba(255, 255, 255, .45);
   opacity: 0;
   transform: scale(1);
   pointer-events: none;
-  transition: opacity .5s, transform .5s;
   left: var(--ripple-x, 50%);
   top: var(--ripple-y, 50%);
 }
 
 button.rippling::after {
-  opacity: 1;
-  transform: scale(18);
-  transition: none;
   animation: rippleOut .55s ease-out forwards;
 }
 
-.sensor-box,
-.alert-item {
-  border: 1px solid rgba(91,137,159,.12);
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.controls + .controls {
+  margin-top: 10px;
+}
+
+.sensor-box {
+  background: var(--panel2);
+  border: 1px solid rgba(91, 137, 159, .12);
+  border-radius: 9px;
+  padding: 15px;
+  margin-bottom: 15px;
   transition: transform .25s var(--ease-out), border-color .25s ease;
 }
 
 .sensor-box:hover,
 .alert-item:hover {
   transform: translateX(3px);
-  border-color: rgba(91,137,159,.3);
+  border-color: rgba(91, 137, 159, .3);
 }
 
-.alert-item {
-  animation: alertEnter .45s var(--ease-out) both;
+.sensor-box p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.sensor-box strong {
+  color: var(--green);
+}
+
+.chart-wrap {
+  position: relative;
 }
 
 canvas {
-  opacity: 1;
-  transition: opacity .25s ease;
+  width: 100%;
+  height: 230px;
+  display: block;
+  cursor: crosshair;
 }
 
-canvas.chart-refresh {
-  opacity: .45;
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(7, 23, 36, .95);
+  border: 1px solid rgba(103, 173, 190, .45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: nowrap;
+  transform: translate(-50%, -115%);
+  transition: opacity .15s ease;
+  z-index: 5;
+}
+
+.chart-tooltip.visible {
+  opacity: 1;
+}
+
+.chart-tooltip small {
+  display: block;
+  color: var(--muted);
+}
+
+.chart-legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.alerts-list {
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.alert-item {
+  border: 1px solid rgba(91, 137, 159, .12);
+  border-left: 3px solid var(--yellow);
+  padding: 12px;
+  background: var(--panel2);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  animation: alertEnter .4s var(--ease-out) both;
+  transition: transform .25s var(--ease-out), border-color .25s ease;
+}
+
+.alert-item.normal { border-left-color: var(--green); }
+.alert-item.alerta { border-left-color: var(--orange); }
+.alert-item.emergencia { border-left-color: var(--red); }
+
+.alert-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
 }
 
 .table-wrap {
+  overflow-x: auto;
+  max-height: 360px;
   border-radius: 8px;
 }
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 13px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--muted);
+  z-index: 1;
+}
+
 tbody tr {
-  transition: background .2s ease, transform .2s ease;
+  transition: background .2s ease;
 }
 
 tbody tr:hover {
-  background: rgba(32,212,165,.035);
+  background: rgba(32, 212, 165, .04);
+}
+
+.empty {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .notice {
   position: relative;
   overflow: hidden;
+  padding: 18px;
+  background: #3e3218;
+  border: 1px solid #80652c;
   border-left: 3px solid var(--yellow);
+  border-radius: 10px;
+  color: #ffe2a0;
+  line-height: 1.6;
+  font-size: 13px;
+  margin-top: 20px;
 }
 
 .notice::after {
@@ -268,8 +629,16 @@ tbody tr:hover {
   right: -80px;
   bottom: -100px;
   border-radius: 50%;
-  background: rgba(245,185,66,.09);
+  background: rgba(245, 185, 66, .09);
   filter: blur(3px);
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
 }
 
 .reveal {
@@ -287,17 +656,17 @@ tbody tr:hover {
   animation: numberChange .38s var(--ease-out);
 }
 
-.status-emergency {
-  animation: emergencyPulse 1.35s ease-in-out infinite;
-}
-
 @keyframes logoPulse {
-  50% { opacity: .72; transform: scale(.82); box-shadow: 0 0 0 8px rgba(32,212,165,.04), 0 0 14px var(--green); }
+  50% {
+    opacity: .72;
+    transform: scale(.82);
+    box-shadow: 0 0 0 8px rgba(32, 212, 165, .04), 0 0 14px var(--green);
+  }
 }
 
 @keyframes sensorPulse {
-  70% { box-shadow: 0 0 0 7px rgba(32,212,165,0); }
-  100% { box-shadow: 0 0 0 0 rgba(32,212,165,0); }
+  70% { box-shadow: 0 0 0 7px rgba(32, 212, 165, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(32, 212, 165, 0); }
 }
 
 @keyframes progressShine {
@@ -311,7 +680,8 @@ tbody tr:hover {
 }
 
 @keyframes rippleOut {
-  to { opacity: 0; transform: scale(24); }
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(24); }
 }
 
 @keyframes numberChange {
@@ -320,7 +690,27 @@ tbody tr:hover {
 }
 
 @keyframes emergencyPulse {
-  50% { box-shadow: 0 0 22px rgba(237,81,81,.28); filter: brightness(1.12); }
+  50% {
+    box-shadow: 0 0 22px rgba(237, 81, 81, .28);
+    filter: brightness(1.12);
+  }
+}
+
+@media (max-width: 850px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  header { padding: 0 15px; }
+  .header-right { display: none; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 14px; }
+  .card-value { font-size: 24px; }
+  .container { padding: 20px 12px; }
+  .thresholds { grid-template-columns: 1fr; }
+  .controls button { flex: 1; }
+  .level-number { font-size: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -335,141 +725,693 @@ tbody tr:hover {
 </style>
 </head>
 <body>
-<header><div class="logo">RIO <span>UNA</span></div><div class="header-right">MONITORAMENTO PREVENTIVO · PALMARES - PE</div></header>
+
+<header>
+  <div class="logo">RIO <span>UNA</span></div>
+  <div class="header-right">MONITORAMENTO PREVENTIVO · PALMARES - PE</div>
+</header>
+
 <main class="container">
-<div class="intro"><h1>Painel de Monitoramento</h1><p>Acompanhamento do nível da água e sistema de alertas preventivos.</p></div>
-<section class="grid">
-<div class="card"><div class="card-label">NÍVEL DA ÁGUA</div><div class="card-value" id="nivelCard">1.20 m</div><div class="card-description">Leitura do sensor virtual</div></div>
-<div class="card"><div class="card-label">SITUAÇÃO ATUAL</div><div id="statusCard" class="status">NORMAL</div><div class="card-description">Classificação demonstrativa</div></div>
-<div class="card"><div class="card-label">SENSOR</div><div class="card-value" style="font-size:22px"><span class="dot"></span><span id="sensorStatus">ATIVO</span></div><div class="card-description">Simulação do sensor de nível</div></div>
-<div class="card"><div class="card-label">ÚLTIMA LEITURA</div><div class="card-value" style="font-size:22px" id="horaCard">--:--:--</div><div class="card-description">Horário local</div></div>
-</section>
-<section class="layout">
-<div><div class="panel"><h2>Nível do Rio Una</h2><div class="level-number" id="nivelGrande">1.20 m</div><div id="statusGrande" class="status">NÍVEL NORMAL</div><div class="progress" role="progressbar" aria-label="Nível do Rio Una" aria-valuemin="0" aria-valuemax="5"><div class="progress-fill" id="barra"></div></div><div class="scale"><span>0 m</span><span>1 m</span><span>2 m</span><span>3 m</span><span>4 m</span><span>5 m</span></div><div class="thresholds"><div class="threshold"><strong class="yellow">ATENÇÃO</strong>A partir de 2 m</div><div class="threshold"><strong class="orange">ALERTA</strong>A partir de 3 m</div><div class="threshold"><strong class="red">EMERGÊNCIA</strong>A partir de 4 m</div></div></div>
-<div class="panel"><h2>Histórico do nível da água</h2><canvas id="grafico" aria-label="Gráfico do histórico de níveis"></canvas><div class="chart-legend"><span><i class="legend-dot" style="background:#20d4a5"></i>Nível registrado</span><span><i class="legend-dot" style="background:#f5b942"></i>Atenção</span><span><i class="legend-dot" style="background:#ed5151"></i>Emergência</span></div></div></div>
-<div><div class="panel"><h2>Controle do sensor virtual</h2><div class="sensor-box"><strong id="sensorTitulo">● Sensor em funcionamento</strong><p>Utilize os controles para simular alterações no nível do Rio Una.</p></div><div class="controls"><button type="button" onclick="alterarNivel(0.2)">+ Subir nível</button><button type="button" class="secondary" onclick="alterarNivel(-0.2)">− Baixar nível</button><button type="button" class="secondary" onclick="leituraAleatoria()">Leitura aleatória</button></div><br><div class="controls"><button type="button" id="autoBtn" onclick="alternarAutomatico()">Iniciar automático</button><button type="button" class="danger" onclick="resetar()">Reiniciar</button></div></div>
-<div class="panel"><h2>Central de alertas</h2><div id="alertas"><div class="empty">Nenhum alerta registrado.</div></div></div>
-<div class="panel"><h2>Informações do projeto</h2><div class="sensor-box"><p><strong>Local:</strong> Rio Una</p><p><strong>Município:</strong> Palmares - Pernambuco</p><p><strong>Objetivo:</strong> Monitoramento preventivo de cheias.</p><p><strong>Funcionamento:</strong> Sensor virtual para demonstração.</p></div></div></div>
-</section>
-<section class="panel"><h2>Registro de medições</h2><div class="table-wrap"><table><thead><tr><th>Horário</th><th>Nível</th><th>Situação</th></tr></thead><tbody id="tabela"><tr><td colspan="3" class="empty">Aguardando medições...</td></tr></tbody></table></div></section>
-<div class="notice"><strong>⚠ IMPORTANTE:</strong> Este projeto é uma demonstração com sensor virtual e limites fictícios. Não apresenta medições reais do Rio Una e não envia SMS ou WhatsApp. Em uma emergência real, siga os avisos oficiais da Defesa Civil.</div>
+  <div class="intro">
+    <h1>Painel de Monitoramento</h1>
+    <p>Acompanhamento do nível da água e sistema de alertas preventivos.</p>
+  </div>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-label">NÍVEL DA ÁGUA</div>
+      <div class="card-value" id="nivelCard">1.20 m</div>
+      <div class="card-description">Leitura do sensor virtual</div>
+    </div>
+    <div class="card">
+      <div class="card-label">SITUAÇÃO ATUAL</div>
+      <div id="statusCard" class="status">NORMAL</div>
+      <div class="card-description">Classificação demonstrativa</div>
+    </div>
+    <div class="card">
+      <div class="card-label">MODO DO SENSOR</div>
+      <div class="card-value compact"><span class="dot" id="sensorDot"></span><span id="sensorStatus">MANUAL</span></div>
+      <div class="card-description">Simulação do sensor de nível</div>
+    </div>
+    <div class="card">
+      <div class="card-label">ÚLTIMA LEITURA</div>
+      <div class="card-value compact" id="horaCard">--:--:--</div>
+      <div class="card-description">Horário local</div>
+    </div>
+  </section>
+
+  <section class="layout">
+    <div>
+      <div class="panel">
+        <h2>Nível do Rio Una</h2>
+        <div class="level-number" id="nivelGrande">1.20 m</div>
+        <div id="statusGrande" class="status">NÍVEL NORMAL</div>
+        <div class="progress" id="progressBar" role="progressbar" aria-label="Nível do Rio Una" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1.20">
+          <div class="progress-fill" id="barra"></div>
+        </div>
+        <div class="scale">
+          <span>0 m</span>
+          <span>1 m</span>
+          <span>2 m</span>
+          <span>3 m</span>
+          <span>4 m</span>
+          <span>5 m</span>
+        </div>
+        <div class="thresholds">
+          <div class="threshold"><strong class="yellow">ATENÇÃO</strong>A partir de 2 m</div>
+          <div class="threshold"><strong class="orange">ALERTA</strong>A partir de 3 m</div>
+          <div class="threshold"><strong class="red">EMERGÊNCIA</strong>A partir de 4 m</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Histórico do nível da água</h2>
+        <div class="chart-wrap">
+          <canvas id="grafico" aria-label="Gráfico do histórico de níveis"></canvas>
+          <div class="chart-tooltip" id="chartTooltip" role="status" aria-hidden="true"></div>
+        </div>
+        <div class="chart-legend">
+          <span><i class="legend-dot" style="background:#20d4a5"></i>Nível registrado</span>
+          <span><i class="legend-dot" style="background:#f5b942"></i>Atenção (2 m)</span>
+          <span><i class="legend-dot" style="background:#f07835"></i>Alerta (3 m)</span>
+          <span><i class="legend-dot" style="background:#ed5151"></i>Emergência (4 m)</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Controle do sensor virtual</h2>
+        <div class="sensor-box">
+          <strong id="sensorTitulo">● Sensor em modo manual</strong>
+          <p id="sensorSubtitulo">Utilize os controles abaixo para simular alterações no nível do Rio Una.</p>
+        </div>
+        <div class="controls">
+          <button type="button" data-delta="0.2">+ Subir nível</button>
+          <button type="button" class="secondary" data-delta="-0.2">− Baixar nível</button>
+          <button type="button" class="secondary" id="aleatorioBtn">Leitura aleatória</button>
+        </div>
+        <div class="controls">
+          <button type="button" id="autoBtn">Iniciar automático</button>
+          <button type="button" class="secondary" id="somBtn" aria-pressed="false">Som: Off</button>
+          <button type="button" class="danger" id="resetBtn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Central de alertas</h2>
+        <div class="alerts-list" id="alertas" aria-live="polite">
+          <div class="empty">Nenhum alerta registrado.</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Informações do projeto</h2>
+        <div class="sensor-box" style="margin-bottom:0">
+          <p><strong>Local:</strong> Rio Una</p>
+          <p><strong>Município:</strong> Palmares - Pernambuco</p>
+          <p><strong>Objetivo:</strong> Monitoramento preventivo de cheias.</p>
+          <p><strong>Funcionamento:</strong> Sensor virtual para demonstração.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Registro de medições</h2>
+      <button type="button" class="secondary small" id="exportCsvBtn">Exportar CSV</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Nível</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody id="tabela">
+          <tr><td colspan="3" class="empty">Aguardando medições...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>⚠ IMPORTANTE:</strong> Este projeto é uma demonstração com sensor virtual e limites fictícios. Não apresenta medições reais do Rio Una e não envia SMS ou WhatsApp. Em uma emergência real, siga os avisos oficiais da Defesa Civil.
+  </div>
 </main>
-<footer>SISTEMA DE MONITORAMENTO DO RIO UNA · PALMARES - PE<br><br>Projeto demonstrativo de prevenção de enchentes.</footer>
+
+<footer>
+  SISTEMA DE MONITORAMENTO DO RIO UNA · PALMARES - PE<br><br>
+  Projeto demonstrativo de prevenção de enchentes.
+</footer>
+
 <script>
-"use strict";
-const LIMITE=5;let nivel=1.2,automatico=null,ultimaSituacao="";
-const $=id=>document.getElementById(id);
-const lerChave=(chave,fallback)=>{try{return JSON.parse(localStorage.getItem(chave))||fallback}catch{return fallback}};
-let historico=lerChave("rioUnaHistorico",[]),alertas=lerChave("rioUnaAlertas",[]);
-function situacao(n){if(n>=4)return"EMERGÊNCIA";if(n>=3)return"ALERTA";if(n>=2)return"ATENÇÃO";return"NORMAL"}
-function classe(n){if(n>=4)return"emergencia";if(n>=3)return"alerta";if(n>=2)return"atencao";return""}
-function cor(n){if(n>=4)return"#ed5151";if(n>=3)return"#f07835";if(n>=2)return"#f5b942";return"#20d4a5"}
-function salvar(){localStorage.setItem("rioUnaHistorico",JSON.stringify(historico));localStorage.setItem("rioUnaAlertas",JSON.stringify(alertas))}
-function atualizar(){const s=situacao(nivel),c=classe(nivel),horario=new Date().toLocaleTimeString("pt-BR");document.querySelector(".progress").setAttribute("aria-valuenow",nivel.toFixed(2));$("nivelCard").textContent=nivel.toFixed(2)+" m";$("nivelGrande").textContent=nivel.toFixed(2)+" m";$("horaCard").textContent=horario;$("statusCard").textContent=s;$("statusCard").className="status "+c;$("statusGrande").textContent="NÍVEL "+s;$("statusGrande").className="status "+c;$("barra").style.width=Math.min(100,nivel/LIMITE*100)+"%";$("barra").style.background=cor(nivel);registrarMedicao(horario,s);verificarAlerta(s,horario);desenharGrafico();mostrarTabela();mostrarAlertas()}
-function registrarMedicao(horario,s){historico.unshift({horario,nivel,situacao:s});historico=historico.slice(0,30);salvar()}
-function verificarAlerta(s,horario){if(s!==ultimaSituacao&&s!=="NORMAL")adicionarAlerta(s,horario,"O nível da água atingiu a faixa de "+s+".");else if(s=== "NORMAL"&&ultimaSituacao&&ultimaSituacao!=="NORMAL")adicionarAlerta("NORMAL",horario,"A leitura simulada voltou à faixa normal.");ultimaSituacao=s}
-function adicionarAlerta(s,horario,mensagem){alertas.unshift({horario,situacao:s,mensagem});alertas=alertas.slice(0,20);salvar()}
-function alterarNivel(valor){nivel=Math.max(0,Math.min(LIMITE,nivel+valor));atualizar()}
-function leituraAleatoria(){nivel=Math.random()*LIMITE;atualizar()}
-function alternarAutomatico(){if(automatico){clearInterval(automatico);automatico=null;$("autoBtn").textContent="Iniciar automático";$("sensorStatus").textContent="ATIVO";$("sensorTitulo").textContent="● Sensor pausado"}else{automatico=setInterval(()=>{nivel=Math.max(0,Math.min(LIMITE,nivel+(Math.random()-0.42)*0.35));atualizar()},3000);$("autoBtn").textContent="Pausar automático";$("sensorStatus").textContent="ATIVO";$("sensorTitulo").textContent="● Sensor em funcionamento"}}
-function resetar(){if(automatico)clearInterval(automatico);automatico=null;$("autoBtn").textContent="Iniciar automático";nivel=1.2;ultimaSituacao="";historico=[];alertas=[];localStorage.removeItem("rioUnaHistorico");localStorage.removeItem("rioUnaAlertas");atualizar()}
-function mostrarTabela(){const tabela=$("tabela");if(!historico.length){tabela.innerHTML='<tr><td colspan="3" class="empty">Aguardando medições...</td></tr>';return}tabela.innerHTML=historico.map(item=>`<tr><td>${item.horario}</td><td>${Number(item.nivel).toFixed(2)} m</td><td>${item.situacao}</td></tr>`).join("")}
-function classePorTexto(s){if(s=== "EMERGÊNCIA")return"emergencia";if(s=== "ALERTA")return"alerta";return""}
-function mostrarAlertas(){const area=$("alertas");if(!alertas.length){area.innerHTML='<div class="empty">Nenhum alerta registrado.</div>';return}area.innerHTML=alertas.map(item=>`<div class="alert-item ${classePorTexto(item.situacao)}"><strong>${item.situacao}</strong><p>${item.mensagem}</p><small>${item.horario}</small></div>`).join("")}
-function desenharGrafico(){const canvas=$("grafico"),ctx=canvas.getContext("2d"),largura=canvas.clientWidth||300,altura=230,escala=window.devicePixelRatio||1;canvas.width=largura*escala;canvas.height=altura*escala;ctx.setTransform(escala,0,0,escala,0,0);ctx.clearRect(0,0,largura,altura);const margem=30,areaAltura=altura-45,areaLargura=largura-margem-10;ctx.font="11px Arial";ctx.textAlign="right";for(let i=0;i<=5;i++){const y=altura-25-(i/5)*areaAltura;ctx.strokeStyle="#294354";ctx.beginPath();ctx.moveTo(margem,y);ctx.lineTo(largura-5,y);ctx.stroke();ctx.fillStyle="#91a8b7";ctx.fillText(i+"m",margem-7,y+4)}[2,4].forEach((valor,index)=>{const y=altura-25-(valor/5)*areaAltura;ctx.strokeStyle=index===0?"#f5b942":"#ed5151";ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(margem,y);ctx.lineTo(largura-5,y);ctx.stroke();ctx.setLineDash([])});const dados=historico.slice(0,20).reverse();if(!dados.length)return;const passo=dados.length>1?areaLargura/(dados.length-1):0;ctx.beginPath();dados.forEach((item,i)=>{const x=margem+i*passo,y=altura-25-(item.nivel/5)*areaAltura;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle="#20d4a5";ctx.lineWidth=3;ctx.stroke();dados.forEach((item,i)=>{const x=margem+i*passo,y=altura-25-(item.nivel/5)*areaAltura;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle=cor(item.nivel);ctx.fill()})}
-let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(desenharGrafico,100)});
-if(historico.length){nivel=Number(historico[0].nivel)||1.2;ultimaSituacao=situacao(nivel)}mostrarAlertas();atualizar();
-</script>
-<script>
-"use strict";
+(() => {
+  "use strict";
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LIMITE = 5;
+  const CHAVE_HISTORICO = "rioUnaHistorico";
+  const CHAVE_ALERTAS = "rioUnaAlertas";
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-document.querySelectorAll(".card, .panel, .intro, .threshold").forEach((element, index) => {
-  element.classList.add("reveal");
-  element.style.transitionDelay = prefersReducedMotion ? "0ms" : `${Math.min(index * 55, 220)}ms`;
-});
+  const $ = id => document.getElementById(id);
+  const limitar = v => Math.max(0, Math.min(LIMITE, v));
+  const arredondar = v => Number(limitar(v).toFixed(2));
+  const escaparHTML = str => String(str).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
+  const lerChave = (chave, fallback) => {
+    try {
+      const dados = JSON.parse(localStorage.getItem(chave));
+      return Array.isArray(dados) ? dados : fallback;
+    } catch {
+      return fallback;
     }
-  });
-}, { threshold: .12 });
+  };
 
-document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+  let historico = lerChave(CHAVE_HISTORICO, [])
+    .filter(item => item && Number.isFinite(Number(item.nivel)))
+    .map(item => ({
+      horario: String(item.horario || "--:--:--"),
+      nivel: arredondar(Number(item.nivel)),
+      situacao: String(item.situacao || "NORMAL")
+    }));
 
-const levelTargets = [document.getElementById("nivelCard"), document.getElementById("nivelGrande")];
-const levelObserver = new MutationObserver(() => {
-  levelTargets.forEach(target => {
-    if (!target) return;
-    target.classList.remove("number-change");
-    requestAnimationFrame(() => target.classList.add("number-change"));
-  });
-});
+  let alertas = lerChave(CHAVE_ALERTAS, [])
+    .filter(item => item && item.mensagem)
+    .map(item => ({
+      horario: String(item.horario || "--:--:--"),
+      situacao: String(item.situacao || "NORMAL"),
+      mensagem: String(item.mensagem)
+    }));
 
-levelTargets.forEach(target => {
-  if (target) levelObserver.observe(target, { childList: true, characterData: true, subtree: true });
-});
+  let nivel = 1.2;
+  let automatico = null;
+  let ultimaSituacao = "";
+  let somAtivo = false;
+  let audioCtx = null;
+  let pontosGrafico = [];
+  let pontoHover = null;
 
-document.querySelectorAll(".card").forEach(card => {
-  if (prefersReducedMotion) return;
-  card.addEventListener("mousemove", event => {
-    if (window.innerWidth < 850) return;
-    const rect = card.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - .5;
-    const y = (event.clientY - rect.top) / rect.height - .5;
-    card.style.transform = `translateY(-3px) rotateX(${y * -2.2}deg) rotateY(${x * 2.2}deg)`;
-  });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "";
-  });
-});
+  function situacao(n) {
+    if (n >= 4) return "EMERGÊNCIA";
+    if (n >= 3) return "ALERTA";
+    if (n >= 2) return "ATENÇÃO";
+    return "NORMAL";
+  }
 
-document.querySelectorAll("button").forEach(button => {
-  button.addEventListener("click", event => {
-    const rect = button.getBoundingClientRect();
-    button.style.setProperty("--ripple-x", `${event.clientX - rect.left}px`);
-    button.style.setProperty("--ripple-y", `${event.clientY - rect.top}px`);
-    button.classList.remove("rippling");
-    void button.offsetWidth;
-    button.classList.add("rippling");
-  });
-});
+  function classePorTexto(s) {
+    if (s === "EMERGÊNCIA") return "emergencia";
+    if (s === "ALERTA") return "alerta";
+    if (s === "ATENÇÃO") return "atencao";
+    if (s === "NORMAL") return "normal";
+    return "";
+  }
 
-const header = document.querySelector("header");
-const updateHeader = () => {
-  header.style.boxShadow = window.scrollY > 12
-    ? "0 12px 34px rgba(0,0,0,.22)"
-    : "0 10px 30px rgba(0,0,0,.08)";
-};
-window.addEventListener("scroll", updateHeader, { passive: true });
+  function cor(n) {
+    if (n >= 4) return "#ed5151";
+    if (n >= 3) return "#f07835";
+    if (n >= 2) return "#f5b942";
+    return "#20d4a5";
+  }
 
-const statusObserver = new MutationObserver(() => {
-  const emergencyStatus = document.querySelectorAll(".status.emergencia");
-  emergencyStatus.forEach(status => status.classList.add("status-emergency"));
-  document.querySelectorAll(".status:not(.emergencia)").forEach(status => status.classList.remove("status-emergency"));
-});
+  function salvar() {
+    try {
+      localStorage.setItem(CHAVE_HISTORICO, JSON.stringify(historico));
+      localStorage.setItem(CHAVE_ALERTAS, JSON.stringify(alertas));
+    } catch {
+      // Ignora falha caso o storage esteja bloqueado
+    }
+  }
 
-document.querySelectorAll(".status").forEach(status => {
-  statusObserver.observe(status, { attributes: true, attributeFilter: ["class"] });
-});
+  function animarNumero(el) {
+    if (!el || prefersReducedMotion) return;
+    el.classList.remove("number-change");
+    void el.offsetWidth;
+    el.classList.add("number-change");
+  }
 
-const originalDraw = window.desenharGrafico;
-window.desenharGrafico = function() {
-  const canvas = document.getElementById("grafico");
-  if (canvas) canvas.classList.add("chart-refresh");
-  if (typeof originalDraw === "function") originalDraw();
-  requestAnimationFrame(() => {
-    if (canvas) canvas.classList.remove("chart-refresh");
-  });
-};
+  function tocarAlertaSonoro(tipo) {
+    if (!somAtivo) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
 
-window.addEventListener("load", () => {
-  if (typeof window.desenharGrafico === "function") window.desenharGrafico();
-});
+      const repeticoes = tipo === "EMERGÊNCIA" ? 3 : 2;
+      const freq = tipo === "EMERGÊNCIA" ? 880 : 620;
+
+      for (let i = 0; i < repeticoes; i++) {
+        const inicio = audioCtx.currentTime + i * 0.22;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, inicio);
+        gain.gain.setValueAtTime(0.001, inicio);
+        gain.gain.exponentialRampToValueAtTime(0.12, inicio + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, inicio + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(inicio);
+        osc.stop(inicio + 0.17);
+      }
+    } catch {
+      // Ignora bloqueio de áudio
+    }
+  }
+
+  function adicionarAlerta(s, horario, mensagem) {
+    alertas.unshift({ horario, situacao: s, mensagem });
+    alertas = alertas.slice(0, 20);
+  }
+
+  function verificarAlerta(s, horario) {
+    if (s !== ultimaSituacao && s !== "NORMAL") {
+      adicionarAlerta(s, horario, `O nível da água atingiu a faixa de ${s} (${nivel.toFixed(2)} m).`);
+      if (s === "ALERTA" || s === "EMERGÊNCIA") tocarAlertaSonoro(s);
+    } else if (s === "NORMAL" && ultimaSituacao && ultimaSituacao !== "NORMAL") {
+      adicionarAlerta("NORMAL", horario, `A leitura simulada retornou à faixa NORMAL (${nivel.toFixed(2)} m).`);
+    }
+    ultimaSituacao = s;
+  }
+
+  function atualizarUI(horario, animar = false) {
+    const s = situacao(nivel);
+    const c = classePorTexto(s);
+    const pct = Math.min(100, (nivel / LIMITE) * 100);
+
+    $("progressBar").setAttribute("aria-valuenow", nivel.toFixed(2));
+    $("nivelCard").textContent = `${nivel.toFixed(2)} m`;
+    $("nivelGrande").textContent = `${nivel.toFixed(2)} m`;
+    $("horaCard").textContent = horario;
+
+    if (animar) {
+      animarNumero($("nivelCard"));
+      animarNumero($("nivelGrande"));
+    }
+
+    $("statusCard").textContent = s;
+    $("statusCard").className = `status ${c}`.trim();
+    $("statusGrande").textContent = `NÍVEL ${s}`;
+    $("statusGrande").className = `status ${c}`.trim();
+
+    $("barra").style.width = `${pct}%`;
+    $("barra").style.background = cor(nivel);
+
+    mostrarTabela();
+    mostrarAlertas();
+    desenharGrafico();
+  }
+
+  function registrarNovaLeitura() {
+    const horario = new Date().toLocaleTimeString("pt-BR");
+    const s = situacao(nivel);
+    historico.unshift({ horario, nivel, situacao: s });
+    historico = historico.slice(0, 30);
+    verificarAlerta(s, horario);
+    salvar();
+    atualizarUI(horario, true);
+  }
+
+  function alterarNivel(valor) {
+    nivel = arredondar(nivel + valor);
+    registrarNovaLeitura();
+  }
+
+  function leituraAleatoria() {
+    nivel = arredondar(Math.random() * LIMITE);
+    registrarNovaLeitura();
+  }
+
+  function atualizarEstadoSensor(ativoAuto) {
+    const dot = $("sensorDot");
+    if (ativoAuto) {
+      dot.classList.add("auto");
+      $("sensorStatus").textContent = "AUTOMÁTICO";
+      $("sensorTitulo").textContent = "● Simulação automática ativa";
+      $("sensorSubtitulo").textContent = "Gerando novas leituras automaticamente a cada 3 segundos.";
+      $("autoBtn").textContent = "Pausar automático";
+    } else {
+      dot.classList.remove("auto");
+      $("sensorStatus").textContent = "MANUAL";
+      $("sensorTitulo").textContent = "● Sensor em modo manual";
+      $("sensorSubtitulo").textContent = "Utilize os controles abaixo para simular alterações no nível do Rio Una.";
+      $("autoBtn").textContent = "Iniciar automático";
+    }
+  }
+
+  function alternarAutomatico() {
+    if (automatico) {
+      clearInterval(automatico);
+      automatico = null;
+      atualizarEstadoSensor(false);
+    } else {
+      atualizarEstadoSensor(true);
+      const gerarPasso = () => {
+        nivel = arredondar(nivel + (Math.random() - 0.42) * 0.35);
+        registrarNovaLeitura();
+      };
+      gerarPasso();
+      automatico = setInterval(gerarPasso, 3000);
+    }
+  }
+
+  function alternarSom() {
+    somAtivo = !somAtivo;
+    const btn = $("somBtn");
+    btn.textContent = somAtivo ? "Som: On" : "Som: Off";
+    btn.setAttribute("aria-pressed", String(somAtivo));
+    btn.classList.toggle("active", somAtivo);
+    if (somAtivo) tocarAlertaSonoro("ALERTA");
+  }
+
+  function resetar() {
+    if (automatico) {
+      clearInterval(automatico);
+      automatico = null;
+    }
+    atualizarEstadoSensor(false);
+    nivel = 1.2;
+    ultimaSituacao = "";
+    historico = [];
+    alertas = [];
+    pontoHover = null;
+    ocultarTooltip();
+    localStorage.removeItem(CHAVE_HISTORICO);
+    localStorage.removeItem(CHAVE_ALERTAS);
+    registrarNovaLeitura();
+  }
+
+  function mostrarTabela() {
+    const tabela = $("tabela");
+    if (!historico.length) {
+      tabela.innerHTML = '<tr><td colspan="3" class="empty">Aguardando medições...</td></tr>';
+      return;
+    }
+    tabela.innerHTML = historico.map(item => {
+      const cls = classePorTexto(item.situacao);
+      return `<tr>
+        <td>${escaparHTML(item.horario)}</td>
+        <td><strong>${Number(item.nivel).toFixed(2)} m</strong></td>
+        <td><span class="status-pill ${cls}">${escaparHTML(item.situacao)}</span></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function mostrarAlertas() {
+    const area = $("alertas");
+    if (!alertas.length) {
+      area.innerHTML = '<div class="empty">Nenhum alerta registrado.</div>';
+      return;
+    }
+    area.innerHTML = alertas.map(item => `
+      <div class="alert-item ${classePorTexto(item.situacao)}">
+        <strong>${escaparHTML(item.situacao)}</strong>
+        <p>${escaparHTML(item.mensagem)}</p>
+        <small>${escaparHTML(item.horario)}</small>
+      </div>
+    `).join("");
+  }
+
+  function exportarCSV() {
+    if (!historico.length) return;
+    const linhas = ["Horario;Nivel (m);Situacao"];
+    historico.forEach(item => {
+      linhas.push(`${item.horario};${Number(item.nivel).toFixed(2).replace(".", ",")};${item.situacao}`);
+    });
+    const blob = new Blob(["\uFEFF" + linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `rio-una-medicoes-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function desenharGrafico() {
+    const canvas = $("grafico");
+    const ctx = canvas.getContext("2d");
+    const largura = canvas.clientWidth || 300;
+    const altura = 230;
+    const escala = window.devicePixelRatio || 1;
+
+    canvas.width = largura * escala;
+    canvas.height = altura * escala;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.clearRect(0, 0, largura, altura);
+
+    const margemEsq = 34;
+    const margemDir = 14;
+    const margemTop = 16;
+    const margemBase = 26;
+    const areaAltura = altura - margemTop - margemBase;
+    const areaLargura = largura - margemEsq - margemDir;
+    const yPorNivel = val => margemTop + areaAltura - (val / LIMITE) * areaAltura;
+
+    ctx.font = "11px system-ui, Arial, sans-serif";
+    ctx.textAlign = "right";
+
+    // Grade horizontal
+    for (let i = 0; i <= 5; i++) {
+      const y = yPorNivel(i);
+      ctx.strokeStyle = "#294354";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(margemEsq, y);
+      ctx.lineTo(largura - margemDir, y);
+      ctx.stroke();
+
+      ctx.fillStyle = "#91a8b7";
+      ctx.fillText(`${i}m`, margemEsq - 7, y + 4);
+    }
+
+    // Linhas de limiar: Atenção (2m), Alerta (3m) e Emergência (4m)
+    [
+      { valor: 2, cor: "#f5b942" },
+      { valor: 3, cor: "#f07835" },
+      { valor: 4, cor: "#ed5151" }
+    ].forEach(limiar => {
+      const y = yPorNivel(limiar.valor);
+      ctx.strokeStyle = limiar.cor;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(margemEsq, y);
+      ctx.lineTo(largura - margemDir, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    const dados = historico.slice(0, 20).reverse();
+    pontosGrafico = [];
+    if (!dados.length) return;
+
+    const passo = dados.length > 1 ? areaLargura / (dados.length - 1) : 0;
+
+    dados.forEach((item, i) => {
+      const x = dados.length === 1
+        ? margemEsq + areaLargura / 2
+        : margemEsq + i * passo;
+      const y = yPorNivel(item.nivel);
+      pontosGrafico.push({ x, y, item });
+    });
+
+    // Área sutil sob a linha
+    if (pontosGrafico.length > 1) {
+      const grad = ctx.createLinearGradient(0, margemTop, 0, margemTop + areaAltura);
+      grad.addColorStop(0, "rgba(32, 212, 165, 0.22)");
+      grad.addColorStop(1, "rgba(32, 212, 165, 0.0)");
+
+      ctx.beginPath();
+      pontosGrafico.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.lineTo(pontosGrafico[pontosGrafico.length - 1].x, margemTop + areaAltura);
+      ctx.lineTo(pontosGrafico[0].x, margemTop + areaAltura);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    // Linha principal
+    if (pontosGrafico.length > 1) {
+      ctx.beginPath();
+      pontosGrafico.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+      ctx.strokeStyle = "#20d4a5";
+      ctx.lineWidth = 2.8;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+
+    // Guia vertical do ponto em hover
+    if (pontoHover) {
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pontoHover.x, margemTop);
+      ctx.lineTo(pontoHover.x, margemTop + areaAltura);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Pontos
+    pontosGrafico.forEach(p => {
+      const ativo = pontoHover && pontoHover.x === p.x && pontoHover.y === p.y;
+      if (ativo) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.18)";
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ativo ? 5 : 3.8, 0, Math.PI * 2);
+      ctx.fillStyle = cor(p.item.nivel);
+      ctx.fill();
+    });
+  }
+
+  function ocultarTooltip() {
+    const tip = $("chartTooltip");
+    tip.classList.remove("visible");
+    tip.setAttribute("aria-hidden", "true");
+  }
+
+  function configurarTooltipGrafico() {
+    const canvas = $("grafico");
+    const tip = $("chartTooltip");
+
+    canvas.addEventListener("mousemove", e => {
+      if (!pontosGrafico.length) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      let maisProximo = null;
+      let menorDist = 26;
+
+      for (const p of pontosGrafico) {
+        const d = Math.hypot(mx - p.x, my - p.y);
+        if (d < menorDist) {
+          menorDist = d;
+          maisProximo = p;
+        }
+      }
+
+      if (maisProximo) {
+        pontoHover = maisProximo;
+        tip.innerHTML = `<strong>${maisProximo.item.nivel.toFixed(2)} m</strong> · ${escaparHTML(maisProximo.item.situacao)}<small>${escaparHTML(maisProximo.item.horario)}</small>`;
+        const clampedX = Math.max(60, Math.min(rect.width - 60, maisProximo.x));
+        const clampedY = Math.max(46, maisProximo.y);
+        tip.style.left = `${clampedX}px`;
+        tip.style.top = `${clampedY}px`;
+        tip.classList.add("visible");
+        tip.setAttribute("aria-hidden", "false");
+        desenharGrafico();
+      } else if (pontoHover) {
+        pontoHover = null;
+        ocultarTooltip();
+        desenharGrafico();
+      }
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      if (pontoHover) {
+        pontoHover = null;
+        ocultarTooltip();
+        desenharGrafico();
+      }
+    });
+  }
+
+  function configurarEfeitosVisuais() {
+    document.querySelectorAll(".card, .panel, .intro, .threshold").forEach((el, index) => {
+      el.classList.add("reveal");
+      el.style.transitionDelay = prefersReducedMotion ? "0ms" : `${Math.min(index * 50, 200)}ms`;
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    if (!prefersReducedMotion) {
+      document.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("mousemove", e => {
+          if (window.innerWidth < 850) return;
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `translateY(-3px) rotateX(${y * -2.2}deg) rotateY(${x * 2.2}deg)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    document.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", e => {
+        const rect = btn.getBoundingClientRect();
+        btn.style.setProperty("--ripple-x", `${e.clientX - rect.left}px`);
+        btn.style.setProperty("--ripple-y", `${e.clientY - rect.top}px`);
+        btn.classList.remove("rippling");
+        void btn.offsetWidth;
+        btn.classList.add("rippling");
+      });
+    });
+
+    const header = document.querySelector("header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+  }
+
+  function vincularEventos() {
+    document.querySelectorAll("[data-delta]").forEach(btn => {
+      btn.addEventListener("click", () => alterarNivel(Number(btn.dataset.delta)));
+    });
+    $("aleatorioBtn").addEventListener("click", leituraAleatoria);
+    $("autoBtn").addEventListener("click", alternarAutomatico);
+    $("somBtn").addEventListener("click", alternarSom);
+    $("resetBtn").addEventListener("click", resetar);
+    $("exportCsvBtn").addEventListener("click", exportarCSV);
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => desenharGrafico()).observe($("grafico"));
+    } else {
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(desenharGrafico, 100);
+      });
+    }
+  }
+
+  // Inicialização
+  vincularEventos();
+  configurarTooltipGrafico();
+  configurarEfeitosVisuais();
+
+  if (historico.length) {
+    nivel = historico[0].nivel;
+    ultimaSituacao = situacao(nivel);
+    atualizarUI(historico[0].horario, false);
+  } else {
+    registrarNovaLeitura();
+  }
+})();
 </script>
 </body>
 </html>
